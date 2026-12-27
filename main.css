@@ -68,6 +68,63 @@ p {
   margin: 0;
 }
 
+.read-more:not(:has(details[open])) .read-more-preview {
+  position: relative;
+  max-height: var(--preview-height);
+  overflow: clip;
+}
+
+.read-more:not(:has(details[open])) .read-more-preview::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 50px;
+  background: linear-gradient(transparent, white);
+  pointer-events: none;
+}
+
+.read-more:has(details[open]) .read-more-continuation {
+  display: none;
+}
+
+.read-more-continuation > p {
+  margin-top: 12px;
+}
+
+.read-more-continuation a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.read-more summary {
+  width: fit-content;
+  cursor: pointer;
+  color: #1565c0;
+}
+
+.read-more details[open] summary::marker {
+  content: "▴  ";
+}
+
+.read-more details:not([open]) summary span:last-child,
+.read-more details[open] summary span:first-child {
+  display: none;
+}
+
+.read-more details[open] {
+  position: relative;
+  padding-bottom: calc(1lh + 12px);
+}
+
+.read-more details[open] summary {
+  position: absolute;
+  bottom: 0;
+}
+
+.read-more details > p + p {
+  margin-top: 12px;
+}
+
 .card,
 .subcard {
   display: flex;
