@@ -868,10 +868,19 @@
 
     <script>
       for (const section of document.querySelectorAll(".read-more")) {
+        const details = section.querySelector("details");
         const preview = section.querySelector(".read-more-preview");
         const continuation = document.createElement("div");
         continuation.className = "read-more-continuation";
         continuation.inert = true;
+
+        details.addEventListener("toggle", () => {
+          if (details.open) {
+            window.plausible("Read More Open", {
+              props: { section: section.id },
+            });
+          }
+        });
 
         for (const paragraph of section.querySelectorAll("details > p")) {
           continuation.append(paragraph.cloneNode(true));
